@@ -1,0 +1,50 @@
+import Link from 'next/link'
+import { notFound, redirect } from 'next/navigation'
+import { eventStaff, listExpenses, listReceipts } from '../../../../lib/data/events.ts'
+import { getQuotation } from '../../../../lib/data/quotations.ts'
+import { JOBS, SLOTS, today } from '../../../../lib/i18n.ts'
+import { canUseEvents, canUseStaff, planDetails } from '../../../../lib/plans.ts'
+import { getI18n, requireRole, titled } from '../../../../lib/session.ts'
+import { ActionButton, Form } from '../../../ui/forms.tsx'
+import { Icon } from '../../../ui/icons.tsx'
+import { Back, eventName, Locked, ProfitBar } from '../../../ui/parts.tsx'
+import { addExpenseAction, addReceiptAction, assignAction, deleteExpenseAction, deleteReceiptAction, setStaffNeededAction } from '../../actions.ts'
+
+export const generateMetadata = titled('অনুষ্ঠান', 'Event')
+
+export default async function EventPage({ params }: { params: Promise<{ id: string }> }) {
+  const { businessId, plan, role } = await requireRole('owner', 'manager'), i = await getI18n(), { t, number, money } = i, { id } = await params
+  if (!canUseEvents(plan)) redirect('/events')
+  const q = await getQuotation(businessId, id)
+  if (!q) notFound()
+  if (q.status !== 'confirmed') redirect(`/quotations/${id}`)
+  const [staff, receipts, expenses] = await Promise.all([eventStaff(businessId, id), listReceipts(businessId, id), listExpenses(businessId, id)])
+  const owner = role === 'owner', sure = t('মুছবে?', 'Delete?')
+  return (
+    <>
+      <Back href="/events">{t('সব অনুষ্ঠান', 'All events')}</Back>
+      <div><h1>{eventName(i, q)}</h1><p>{i.longDate(q.event_date)}, {i.label(SLOTS, q.slot)}, {i.guests(q.guests)}<br />{q.venue}</p></div>
+      <div className="row"><Link className="button" href={`/quotations/${id}`}>{t('কোটেশন দেখো', 'Open quotation')}</Link></div>
+      {staff.filter(s => s.assigned && s.busy).map(s => <p className="warning" key={s.id}>{t(`${s.name} একই সময়ে ${s.busy}-এর অনুষ্ঠানেও আছে।`, `${s.name} is also on the event of ${s.busy} at the same time.`)}</p>)}
+      <div className="two">
+        {canUseStaff(plan) ? <section>
+          <h2>{t('ডিউটি', 'Duties')}: {number(q.staff)}/{number(q.staff_needed)}</h2>
+          {staff.length ? <ul className="list">{staff.map(s => <li key={s.id}><div><span><b>{s.name}</b><br /><span className="muted">{i.label(JOBS, s.job)}{s.busy && <>, <span className="bad">{t('ওই সময়ে অন্য অনুষ্ঠানে', 'busy then')}</span></>}</span></span>
+            <ActionButton className={s.assigned ? 'button green' : 'button'} pressed={s.assigned} label={s.assigned ? t('আছে', 'On duty') : t('দাও', 'Assign')} action={assignAction.bind(null, id, s.id, !s.assigned)} /></div></li>)}</ul>
+            : <p className="muted">{t('আগে কর্মচারী যোগ করো।', 'Add employees first.')} <Link href="/employees">{t('কর্মচারী', 'Employees')}</Link></p>}
+          <Form inline action={setStaffNeededAction.bind(null, id)} submit={t('ঠিক আছে', 'Set')} fields={[{ name: 'staff_needed', label: t('মোট কতজন লাগবে', 'People needed'), value: String(q.staff_needed), numeric: true, required: true }]} />
+        </section> : <Locked i={i} title={t('কর্মচারীর ডিউটি', 'Staff duties')} plan={planDetails(i).business.name} />}
+        <div className="stack">
+          <section><h2>{t('কাস্টমারের টাকা', 'Customer payments')}</h2>
+            <ul className="list">{receipts.map(r => <li key={r.id}><div><span>{i.date(r.day)}</span><span className="row"><span className="number">{money(r.amount)}</span>{owner && <ActionButton className="remove" label={<Icon name="close" />} confirm={sure} action={deleteReceiptAction.bind(null, r.id)} />}</span></div></li>)}</ul>
+            <div className="sum"><p><span>{t('মোট', 'Total')}</span><span className="number">{money(q.total)}</span></p><p className="big"><span>{t('বাকি', 'Due')}</span><span className={`number ${q.due > 0 ? 'bad' : 'good'}`}>{money(q.due)}</span></p></div>
+            <Form inline action={addReceiptAction.bind(null, id)} submit={t('টাকা পেলাম', 'Record payment')} fields={[{ name: 'amount', label: t('কত টাকা', 'Amount'), numeric: true, required: true }, { name: 'day', label: t('তারিখ', 'Date'), type: 'date', value: today(), required: true }]} /></section>
+          <section><h2>{t('খরচ', 'Expenses')}</h2>
+            <ul className="list">{expenses.map(e => <li key={e.id}><div><span>{e.description}</span><span className="row"><span className="number">{money(e.amount)}</span><ActionButton className="remove" label={<Icon name="close" />} confirm={sure} action={deleteExpenseAction.bind(null, e.id)} /></span></div></li>)}</ul>
+            <Form inline action={addExpenseAction.bind(null, id)} submit={t('খরচ লেখো', 'Add expense')} fields={[{ name: 'description', label: t('কীসের খরচ', 'What for'), required: true }, { name: 'amount', label: t('কত টাকা', 'Amount'), numeric: true, required: true }]} /></section>
+          {owner && canUseStaff(plan) && <section><h2>{t('আনুমানিক লাভ', 'Estimated profit')}</h2><ProfitBar i={i} money={q} /></section>}
+        </div>
+      </div>
+    </>
+  )
+}

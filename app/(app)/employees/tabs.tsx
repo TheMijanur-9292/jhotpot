@@ -1,0 +1,10 @@
+import Link from 'next/link'
+import { getI18n } from '../../../lib/session.ts'
+import { Icon } from '../../ui/icons.tsx'
+
+export async function EmployeeTabs({ current, owner }: { current: 'list' | 'attendance' | 'wages'; owner: boolean }) {
+  const { t } = await getI18n()
+  const tabs = [['list', '/employees', t('তালিকা', 'List')], ['attendance', '/employees/attendance', t('হাজিরা', 'Attendance')], ...(owner ? [['wages', '/employees/wages', t('মজুরি', 'Wages')]] : [])]
+  return <><div className="row between"><h1>{t('কর্মচারী', 'Employees')}</h1>{owner && <Link className="button primary" href="/employees/new"><Icon name="plus" />{t('নতুন', 'New')}</Link>}</div>
+    <nav className="chips">{tabs.map(([key, href, label]) => <Link key={key} href={href} aria-current={key === current ? 'true' : undefined}>{label}</Link>)}</nav></>
+}
