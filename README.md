@@ -1,58 +1,58 @@
-# ঝটপট (Jhotpot)
+# Jhotpot (ঝটপট)
 
-ক্যাটারিং ব্যবসার জন্য SaaS। অর্ডার বলে বা লিখে কোটেশন বানাও, তারপর কাস্টমার, অনুষ্ঠান, কর্মচারী আর লাভ এক জায়গা থেকে সামলাও। বাংলা আর ইংরেজি, ফোন আর কম্পিউটার।
+A SaaS app for catering businesses. Say or type an order to get a quotation, then manage customers, events, employees and profit in one place. Works in Bengali and English, on phones and computers.
 
-Next.js 16, React 19, TypeScript, Postgres (Neon)।
+Built with Next.js 16, React 19, TypeScript and Postgres (Neon).
 
-## কী কী আছে
+## Features
 
-- **হোমপেজ:** লগইন ছাড়াই অর্ডার লিখে কোটেশন দেখা যায়
-- **কোটেশন:** লেখা বা কথা থেকে জিনিস, দাম, ছাড়, অগ্রিম আর তারিখ আলাদা হয়। হোয়াটসঅ্যাপ, PDF/প্রিন্ট, নকল
-- **অনুষ্ঠান:** ডিউটি, একই সময়ে দুই জায়গায় দিলে সতর্কতা, কাস্টমারের টাকা, খরচ, লাভ
-- **কর্মচারী:** হাজিরা, ওভারটাইম, মজুরি, অগ্রিম
-- **টিমের লগইন:** মালিক, ম্যানেজার আর কর্মচারী, আমন্ত্রণ লিঙ্ক দিয়ে
-- **প্ল্যান:** ৩০ দিনের ট্রায়াল, তারপর ফ্রি, প্রো বা ব্যবসা
-- **SaaS মালিকের পাতা:** `/admin`
+- **Homepage:** visitors can type an order and see the quotation without logging in
+- **Quotations:** items, prices, discount, advance and date are read from typed or spoken text. Share on WhatsApp, print or save as PDF, duplicate
+- **Events:** staff duties, double-booking warnings, customer payments, expenses and profit
+- **Employees:** attendance, overtime, wages and advances
+- **Team logins:** owner, manager and employee roles, added with invite links
+- **Plans:** 30-day trial, then Free, Pro or Business
+- **SaaS owner page:** `/admin`
 
-## কী কী নেই
+## Not included yet
 
-- অনলাইন পেমেন্ট। মালিক প্ল্যান চাইলে অনুরোধ জমা হয়, টাকা পেলে `/admin` থেকে ১ মাস চালু করতে হয়।
-- ইমেল পাঠানো। তাই ইমেল যাচাই নেই, আর পাসওয়ার্ড ভুলে গেলে লিঙ্ক বানিয়ে হাতে পাঠাতে হয় (টিমেরটা মালিক, মালিকেরটা `/admin`)।
-- Privacy policy আর Terms। আসল কাস্টমার নেওয়ার আগে এগুলো লাগবে।
+- **Online payments.** When an owner asks for a plan, the request is recorded. Once you receive the money, turn the plan on for one month from `/admin`.
+- **Sending email.** Email addresses are not verified, and forgotten passwords need a reset link sent by hand. Owners make links for their team; you make links for owners from `/admin`.
+- **Privacy policy and terms.** You need both before taking real customers.
 
-## নিজের কম্পিউটারে চালানো
+## Run it locally
 
-Node 22.18 বা তার পরের ভার্সন লাগবে।
+You need Node 22.18 or later.
 
-1. Neon-এ প্রজেক্ট খুলে **Connect** থেকে connection string কপি করো।
-2. `.env.example` কপি করে `.env` বানাও, `DATABASE_URL` বসাও। `.env` কখনও commit কোরো না।
-3. `npm install`
-4. `npm run db:migrate` (টেবিল তৈরি করে)
-5. `npm run dev`, তারপর http://localhost:3000
-6. সাইটে নিজের অ্যাকাউন্ট খুলে `npm run make-admin -- tomar@email.com` চালাও। তাতে `/admin` খুলবে।
+1. Create a project on Neon and copy the connection string from **Connect**.
+2. Copy `.env.example` to `.env` and set `DATABASE_URL`. Never commit `.env`.
+3. Run `npm install`.
+4. Run `npm run db:migrate` to create the tables.
+5. Run `npm run dev` and open http://localhost:3000.
+6. Sign up on the site, then run `npm run make-admin -- you@example.com` to open `/admin` for that login.
 
-## অনলাইনে তোলা
+## Deploy
 
-হোস্টিংয়ে দুটো environment variable বসাও: `DATABASE_URL` আর `SITE_URL` (যেমন `https://jhotpot.example.com`)। Build: `npm run build`, start: `npm start`। নতুন migration থাকলে আগে `npm run db:migrate` চালাও।
+Set two environment variables on your host: `DATABASE_URL` and `SITE_URL` (for example `https://jhotpot.example.com`). Build with `npm run build` and start with `npm start`. If there are new migrations, run `npm run db:migrate` first.
 
-## কোথায় কী
+## Project structure
 
-| জায়গা | কাজ |
+| Path | Purpose |
 |---|---|
-| `lib/plans.ts` | দাম আর সীমা। এখানে বদলালে হোমপেজেও বদলায় |
-| `lib/parse.ts` | অর্ডারের লেখা থেকে কোটেশন |
-| `lib/data/` | ডেটাবেসের সব query |
-| `lib/accounts.ts`, `lib/session.ts` | লগইন, লিঙ্ক, কে কী দেখতে পারে |
-| `app/(app)/` | লগইনের পরের পাতা |
-| `app/page.tsx`, `app/try.tsx` | হোমপেজ |
-| `db/migrations/` | টেবিল। বদল আনতে নতুন ফাইল যোগ করো, পুরোনোটা বদলিও না |
+| `lib/plans.ts` | Prices and limits. Changes here also update the homepage |
+| `lib/parse.ts` | Turns order text into a quotation |
+| `lib/data/` | All business data queries |
+| `lib/accounts.ts`, `lib/session.ts` | Logins, links and access rules |
+| `app/(app)/` | Pages behind the login |
+| `app/page.tsx`, `app/try.tsx` | Homepage |
+| `db/migrations/` | Database tables. Add a new file for each change; do not edit old ones |
 
-## এক ব্যবসার তথ্য অন্যে দেখে না
+## How business data is kept separate
 
-- `lib/data/`-র প্রতিটা query `business_id` দিয়ে ছাঁকা (শুধু `admin.ts` বাদে)। id আসে লগইনের session থেকে, ব্রাউজার থেকে নয়।
-- টেবিলগুলো `(business_id, id)` জোড়া দিয়ে বাঁধা, তাই ডেটাবেস নিজেও ভুল ব্যবসার সঙ্গে জুড়তে দেয় না।
-- প্রতিটা পাতা আর action `requireRole` বা তার মতো একটা যাচাই দিয়ে শুরু হয়।
+- Every query in `lib/data/` is filtered by `business_id`, except in `admin.ts`. The id comes from the login session, never from the browser.
+- Tables are linked by `(business_id, id)` pairs, so the database itself refuses links between two businesses.
+- Every page behind the login and every action on business data starts with an access check such as `requireRole`.
 
-## পরীক্ষা
+## Tests
 
-আলাদা ফাঁকা ডেটাবেসের `DATABASE_URL` দিয়ে `.env.test` বানাও, **আসল ডেটাবেস দিয়ে নয়**। তাতে টেবিল বানাতে `node --env-file=.env.test scripts/migrate.ts`, তারপর `npm test`।
+Create `.env.test` with the `DATABASE_URL` of a separate, empty database. **Do not use your real database.** Create its tables with `node --env-file=.env.test scripts/migrate.ts`, then run `npm test`.
