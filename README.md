@@ -2,7 +2,13 @@
 
 A SaaS app for catering businesses. Say or type an order to get a quotation, then manage customers, events, employees and profit in one place. Works in English, Bengali and Hindi, on phones and computers.
 
-**[Prototype](https://claude.ai/artifact/Rg7ddL64fwtNupYKP3dNDB)**: the first clickable version, in Bengali and English, with sample data. The link is private and opens only for its owner until it is shared.
+## Demo
+
+**[Open the Jhotpot demo](https://claude.ai/artifact/Rg7ddL64fwtNupYKP3dNDB)**
+
+https://claude.ai/artifact/Rg7ddL64fwtNupYKP3dNDB
+
+This is the first clickable prototype, in Bengali and English, with sample data. The link is private: it opens only for its owner until it is shared.
 
 Built with Next.js 16, React 19, TypeScript and Postgres (Neon).
 
