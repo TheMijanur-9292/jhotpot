@@ -3,10 +3,10 @@ import { EVENT_TYPES, type I18n } from './i18n.ts'
 
 export function quotationText(q: Quotation, business: string, { t, number, plain, money, label, longDate, guests }: I18n): string {
   return [
-    business, `${t('কোটেশন', 'Quotation')} #${plain(q.number)}`, `${q.customer}, ${label(EVENT_TYPES, q.event_type)}, ${longDate(q.event_date)}, ${guests(q.guests)}`, '',
+    business, `${t('কোটেশন', 'Quotation', 'कोटेशन')} #${plain(q.number)}`, `${q.customer}, ${label(EVENT_TYPES, q.event_type)}, ${longDate(q.event_date)}, ${guests(q.guests)}`, '',
     ...q.items.map(i => `${i.name}: ${number(i.quantity)} × ₹${number(i.rate)} = ${money(i.quantity * i.rate)}`),
-    ...(q.subtotal > q.total ? [`${t('ছাড়', 'Discount')}: ${money(q.subtotal - q.total)}`] : []),
-    `${t('সর্বমোট', 'Total')}: ${money(q.total)}`, ...(q.advance ? [`${t('অগ্রিম', 'Advance')}: ${money(q.advance)}`] : []), ...(q.terms ? ['', q.terms] : []),
+    ...(q.subtotal > q.total ? [`${t('ছাড়', 'Discount', 'छूट')}: ${money(q.subtotal - q.total)}`] : []),
+    `${t('সর্বমোট', 'Total', 'कुल रकम')}: ${money(q.total)}`, ...(q.advance ? [`${t('অগ্রিম', 'Advance', 'एडवांस')}: ${money(q.advance)}`] : []), ...(q.terms ? ['', q.terms] : []),
   ].join('\n')
 }
 

@@ -1,5 +1,5 @@
-// Bengali digits are accepted everywhere a number is typed.
-export const toAsciiDigits = (s: string) => s.replace(/[০-৯]/g, c => String(c.charCodeAt(0) - 0x09e6))
+// Bengali and Hindi digits are accepted everywhere a number is typed.
+export const toAsciiDigits = (s: string) => s.replace(/[০-৯]/g, c => String(c.charCodeAt(0) - 0x09e6)).replace(/[०-९]/g, c => String(c.charCodeAt(0) - 0x0966))
 
 export function text(form: FormData, key: string, max = 120): string {
   const value = form.get(key)

@@ -12,10 +12,10 @@ export function Nav({ role }: { role: Role }) {
   const main = links.slice(0, 3), rest = links.slice(3)
   if (!rest.length) return null
   return (
-    <nav className="nav" aria-label={i.t('প্রধান মেনু', 'Main menu')}>
+    <nav className="nav" aria-label={i.t('প্রধান মেনু', 'Main menu', 'मुख्य मेनू')}>
       {links.map((l, n) => <Link key={l.href} href={l.href} className={n > 2 ? 'wide' : n === 2 ? 'after' : undefined} aria-current={current(l.href) ? 'page' : undefined}><Icon name={l.icon} />{l.label}</Link>)}
-      <Link href="/quotations/new" className="narrow plus" aria-label={i.t('নতুন কোটেশন', 'New quotation')}><Icon name="plus" /></Link>
-      <Link href="/more" className="narrow last" aria-current={path === '/more' || !main.some(l => current(l.href)) ? 'page' : undefined}><Icon name="more" />{i.t('আরও', 'More')}</Link>
+      <Link href="/quotations/new" className="narrow plus" aria-label={i.t('নতুন কোটেশন', 'New quotation', 'नया कोटेशन')}><Icon name="plus" /></Link>
+      <Link href="/more" className="narrow last" aria-current={path === '/more' || !main.some(l => current(l.href)) ? 'page' : undefined}><Icon name="more" />{i.t('আরও', 'More', 'और')}</Link>
     </nav>
   )
 }

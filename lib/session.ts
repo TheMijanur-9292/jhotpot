@@ -2,7 +2,7 @@ import { cookies, headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { cache } from 'react'
 import { createSession, endSession, readSession, SESSION_DAYS, type Role, type Session } from './accounts.ts'
-import { i18n } from './i18n.ts'
+import { i18n, toLang } from './i18n.ts'
 import { canUseEvents, canUseStaff } from './plans.ts'
 
 const COOKIE = 'jhotpot_session'
@@ -39,7 +39,7 @@ export async function requireAdmin(): Promise<Session> {
   return session
 }
 
-export const getI18n = cache(async () => i18n((await cookies()).get('jhotpot_lang')?.value === 'en' ? 'en' : 'bn'))
+export const getI18n = cache(async () => i18n(toLang((await cookies()).get('jhotpot_lang')?.value)))
 
 /** Absolute address for links that are sent to people. */
 export async function siteUrl(path: string) {
@@ -62,5 +62,5 @@ export async function stopSession() {
   store.delete(COOKIE)
 }
 
-/** export const generateMetadata = titled('মেনু', 'Menu') */
-export const titled = (bn: string, en: string) => async () => ({ title: (await getI18n()).t(bn, en) })
+/** export const generateMetadata = titled('মেনু', 'Menu', 'मेनू') */
+export const titled = (bn: string, en: string, hi: string) => async () => ({ title: (await getI18n()).t(bn, en, hi) })

@@ -15,5 +15,5 @@ export async function setPlanAction(businessId: string, plan: string): Promise<S
 export async function ownerResetLinkAction(businessId: string): Promise<State> {
   await requireAdmin()
   const token = await createResetLink(businessId, 'owner'), { t } = await getI18n()
-  return token ? { link: await siteUrl(`/reset/${token}`), saved: t('মালিক সত্যিই চেয়েছে কি না ফোনে জেনে তবেই পাঠাও।', 'Confirm by phone that the owner asked before you send it.') } : { error: t('পাওয়া যায়নি।', 'Not found.') }
+  return token ? { link: await siteUrl(`/reset/${token}`), saved: t('মালিক সত্যিই চেয়েছে কি না ফোনে জেনে তবেই পাঠাও।', 'Confirm by phone that the owner asked before you send it.', 'भेजने से पहले फ़ोन पर पक्का करें कि मालिक ने ही माँगा है।') } : { error: t('পাওয়া যায়নি।', 'Not found.', 'नहीं मिला।') }
 }

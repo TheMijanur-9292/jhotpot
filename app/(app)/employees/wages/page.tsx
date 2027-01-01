@@ -4,16 +4,16 @@ import { getI18n, requireStaff, titled } from '../../../../lib/session.ts'
 import { Figures } from '../../../ui/parts.tsx'
 import { EmployeeTabs } from '../tabs.tsx'
 
-export const generateMetadata = titled('মজুরি', 'Wages')
+export const generateMetadata = titled('মজুরি', 'Wages', 'मज़दूरी')
 
 export default async function Wages() {
   const { businessId } = await requireStaff('owner'), { t, money, number } = await getI18n(), rows = (await listEmployees(businessId)).filter(e => e.active || e.due !== 0)
   return (
     <>
       <EmployeeTabs current="wages" owner />
-      <Figures items={[[money(rows.reduce((n, e) => n + Math.max(0, e.due), 0)), t('মোট পাওনা', 'Total owed')], [money(rows.reduce((n, e) => n + e.paid, 0)), t('দেওয়া হয়েছে', 'Paid so far')]]} />
-      <ul className="list">{rows.map(e => <li key={e.id}><Link href={`/employees/${e.id}`}><span><b>{e.name}</b><br /><span className="muted">{t(`${number(e.days)} দিন, আয় ${money(e.earned)}, পেয়েছে ${money(e.paid)}`, `${e.days} days, earned ${money(e.earned)}, paid ${money(e.paid)}`)}</span></span><b className={`number ${e.due < 0 ? 'bad' : ''}`}>{money(e.due)}</b></Link></li>)}</ul>
-      <p className="muted">{t('মাসিক বেতনের একদিন = বেতন ÷ ৩০। ওভারটাইমের এক ঘণ্টা = দিনের মজুরি ÷ ৮।', 'One day of a monthly salary = salary ÷ 30. One overtime hour = day wage ÷ 8.')}</p>
+      <Figures items={[[money(rows.reduce((n, e) => n + Math.max(0, e.due), 0)), t('মোট পাওনা', 'Total owed', 'कुल बकाया')], [money(rows.reduce((n, e) => n + e.paid, 0)), t('দেওয়া হয়েছে', 'Paid so far', 'अब तक दिया गया')]]} />
+      <ul className="list">{rows.map(e => <li key={e.id}><Link href={`/employees/${e.id}`}><span><b>{e.name}</b><br /><span className="muted">{t(`${number(e.days)} দিন, আয় ${money(e.earned)}, পেয়েছে ${money(e.paid)}`, `Days: ${e.days}, earned ${money(e.earned)}, paid ${money(e.paid)}`, `${number(e.days)} दिन, कमाई ${money(e.earned)}, मिले ${money(e.paid)}`)}</span></span><b className={`number ${e.due < 0 ? 'bad' : ''}`}>{money(e.due)}</b></Link></li>)}</ul>
+      <p className="muted">{t('মাসিক বেতনের একদিন = বেতন ÷ ৩০। ওভারটাইমের এক ঘণ্টা = দিনের মজুরি ÷ ৮।', 'One day of a monthly salary = salary ÷ 30. One overtime hour = day wage ÷ 8.', 'मासिक वेतन का एक दिन = वेतन ÷ 30। ओवरटाइम का एक घंटा = दिन की मज़दूरी ÷ 8।')}</p>
     </>
   )
 }

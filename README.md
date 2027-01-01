@@ -1,6 +1,8 @@
 # Jhotpot (ঝটপট)
 
-A SaaS app for catering businesses. Say or type an order to get a quotation, then manage customers, events, employees and profit in one place. Works in Bengali and English, on phones and computers.
+A SaaS app for catering businesses. Say or type an order to get a quotation, then manage customers, events, employees and profit in one place. Works in English, Bengali and Hindi, on phones and computers.
+
+**[Prototype](https://claude.ai/artifact/Rg7ddL64fwtNupYKP3dNDB)**: the first clickable version, in Bengali and English, with sample data. The link is private and opens only for its owner until it is shared.
 
 Built with Next.js 16, React 19, TypeScript and Postgres (Neon).
 
@@ -10,6 +12,7 @@ Built with Next.js 16, React 19, TypeScript and Postgres (Neon).
 - **Quotations:** items, prices, discount, advance and date are read from typed or spoken text. Share on WhatsApp, print or save as PDF, duplicate
 - **Events:** staff duties, double-booking warnings, customer payments, expenses and profit
 - **Employees:** attendance, overtime, wages and advances
+- **Languages:** English by default, with Bengali and Hindi in the menu at the top. Orders can be typed or spoken in any of the three, or a mix
 - **Team logins:** owner, manager and employee roles, added with invite links
 - **Plans:** 30-day trial, then Free, Pro or Business
 - **SaaS owner page:** `/admin`
@@ -43,6 +46,7 @@ Set two environment variables on your host: `DATABASE_URL` and `SITE_URL` (for e
 | `lib/parse.ts` | Turns order text into a quotation |
 | `lib/data/` | All business data queries |
 | `lib/accounts.ts`, `lib/session.ts` | Logins, links and access rules |
+| `lib/i18n.ts` | Languages, number and date formats. Text sits in the pages as `t('Bengali', 'English', 'Hindi')` |
 | `app/(app)/` | Pages behind the login |
 | `app/page.tsx`, `app/try.tsx` | Homepage |
 | `db/migrations/` | Database tables. Add a new file for each change; do not edit old ones |
